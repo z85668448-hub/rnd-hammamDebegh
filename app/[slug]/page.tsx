@@ -16,7 +16,13 @@ type CategoryPageProps = {
 
 export function generateStaticParams() {
   return categories
-    .filter((category) => !category.hidden && !category.directHref?.trim())
+    .filter(
+      (category) =>
+        !category.hidden &&
+        !category.directHref?.trim() &&
+        category.slug !== "courses" &&
+        category.slug !== "products"
+    )
     .map((category) => ({ slug: category.slug }));
 }
 

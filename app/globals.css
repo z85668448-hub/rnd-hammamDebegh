@@ -63,6 +63,12 @@ button {
   touch-action: manipulation;
 }
 
+.icon-xs {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
 .icon-sm {
   width: 16px;
   height: 16px;
@@ -559,6 +565,489 @@ button {
   justify-content: center;
 }
 
+/* Courses Store (/courses) */
+.courses-header {
+  padding-bottom: 20px;
+}
+
+.courses-trust-note {
+  margin: 12px 0 0;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+}
+
+.courses-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.course-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.course-card.is-featured {
+  border-color: var(--border-featured);
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+}
+
+.course-card.is-coming-soon {
+  border-style: dashed;
+  background: var(--surface-pending);
+  box-shadow: none;
+}
+
+.course-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.course-level {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.course-title {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.course-description {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.course-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--text-subtle);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.course-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.course-meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--border-hover);
+}
+
+.course-highlights {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #f1f3f6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.course-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #374151;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.course-check {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f3f6;
+}
+
+.course-price-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.course-price {
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.course-original-price {
+  color: var(--text-subtle);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.course-buy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid #111827;
+  border-radius: var(--radius-pill);
+  background: #111827;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 120ms ease;
+}
+
+.course-buy-btn:hover {
+  background: #1f2937;
+  border-color: #1f2937;
+}
+
+.course-buy-btn:active {
+  transform: scale(0.98);
+}
+
+.course-buy-btn.is-disabled {
+  border-color: var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-subtle);
+  cursor: default;
+}
+
+.course-buy-btn.is-disabled:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border);
+}
+
+.course-buy-btn:focus-visible,
+.course-modal-close:focus-visible,
+.course-modal-cta:focus-visible,
+.course-modal-secondary:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.course-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  background: rgba(17, 24, 39, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+.course-modal {
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.18);
+}
+
+.course-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.course-modal-close {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.course-modal-close:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+.course-modal-title {
+  margin: 12px 0 0;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.course-modal-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f3f6;
+}
+
+.course-modal-meta {
+  color: var(--text-subtle);
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-inline-start: auto;
+}
+
+.course-modal-note {
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.course-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.course-modal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: #111827;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.course-modal-cta:hover {
+  background: #1f2937;
+}
+
+.course-modal-cta:active {
+  transform: scale(0.99);
+}
+
+.course-modal-secondary {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.course-modal-secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+}
+
+@media (min-width: 640px) {
+  .course-modal-backdrop {
+    align-items: center;
+  }
+}
+
+/* Digital Products Store (/products) */
+.products-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.product-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.product-card.is-featured {
+  border-color: var(--border-featured);
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+}
+
+.product-card.is-coming-soon {
+  border-style: dashed;
+  background: var(--surface-pending);
+  box-shadow: none;
+}
+
+.product-cover-link,
+.product-cover-wrap {
+  display: block;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eef0f4;
+  background: var(--bg-subtle);
+}
+
+.product-cover-link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.product-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 200ms ease;
+}
+
+.product-cover-link:hover .product-cover {
+  transform: scale(1.015);
+}
+
+.product-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.product-format {
+  color: var(--text-subtle);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.product-title {
+  margin: 9px 0 0;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.product-description {
+  margin: 5px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f3f6;
+}
+
+.product-price {
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.product-price-hint {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.product-buy-btn {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
 @media (min-width: 640px) {
   .bio-page {
     padding-top: 36px;
@@ -580,7 +1069,14 @@ button {
   .back-button,
   .social-link,
   .bio-card,
-  .card-arrow {
+  .card-arrow,
+  .course-card,
+  .product-card,
+  .product-cover,
+  .course-buy-btn,
+  .course-modal-close,
+  .course-modal-cta,
+  .course-modal-secondary {
     transition: none;
   }
 
@@ -590,7 +1086,10 @@ button {
   .social-link:active,
   .bio-card.is-active:hover,
   .bio-card.is-active:active,
-  .bio-card.is-active:hover .card-arrow {
+  .bio-card.is-active:hover .card-arrow,
+  .course-buy-btn:active,
+  .course-modal-cta:active,
+  .product-cover-link:hover .product-cover {
     transform: none;
   }
 }

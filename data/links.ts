@@ -106,36 +106,30 @@ export const profile: ProfileConfig = {
 export const categories: BioCategory[] = [
   {
     slug: "courses",
-    title: "دوراتي المميزة",
-    description: "ابدأ من هنا واستكشف الدورات المتاحة",
+    title: "دوراتي",
+    description: "استكشف الدورات المتاحة للبيع وابدأ التعلم",
     pageIntro: "اختر الدورة المناسبة لمستواك وابدأ التعلم خطوة بخطوة.",
     icon: "course",
     badge: "ابدأ هنا",
     featured: true,
-    items: [
-      {
-        id: "course-1",
-        title: "دورة أساسيات البرمجة وتطوير الويب",
-        description: "مسار تطبيقي من الصفر حتى بناء أول مشروع حقيقي",
-        href: "",
-        icon: "course",
-        badge: "الأكثر طلبًا",
-      },
-      {
-        id: "course-2",
-        title: "دورة بناء واجهات حديثة للموبايل والويب",
-        description: "تصميم وتطوير مواقع سريعة ومتجاوبة بأحدث الأدوات",
-        href: "",
-        icon: "video",
-      },
-      {
-        id: "course-3",
-        title: "شروحات ومشاريع عملية إضافية",
-        description: "تطبيقات عملية وأفكار جاهزة للتنفيذ",
-        href: "",
-        icon: "book",
-      },
-    ],
+    /**
+     * ملاحظة: صفحة /courses تستخدم واجهة عرض وبيع الدورات المخصصة
+     * وتقرأ بياناتها من ملف data/courses.ts
+     */
+    items: [],
+  },
+  {
+    slug: "products",
+    title: "المنتجات الرقمية",
+    description: "قوالب وأكواد وأدوات برمجية جاهزة للبيع",
+    pageIntro: "قوالب وأكواد وملفات برمجية جاهزة تختصر عليك وقت التنفيذ.",
+    icon: "bag",
+    badge: "جديد",
+    /**
+     * ملاحظة: صفحة /products تستخدم واجهة بيع المنتجات الرقمية المخصصة
+     * وتقرأ بياناتها من ملف data/products.ts
+     */
+    items: [],
   },
   {
     slug: "offers",
