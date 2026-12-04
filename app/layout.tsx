@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
+import { profile } from "@/data/links";
 import "./globals.css";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-cairo",
 });
@@ -12,36 +13,38 @@ const cairo = Cairo({
 const metadataBase = process.env.NEXT_PUBLIC_SITE_URL
   ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
   : undefined;
-const previewImage = metadataBase
-  ? [
-      {
-        url: "/images/rnd-logo.jpg",
-        width: 768,
-        height: 768,
-        alt: "شعار التجمع الوطني الديمقراطي",
-      },
-    ]
-  : undefined;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
+};
 
 export const metadata: Metadata = {
   metadataBase,
-  title: "قائمة المترشحين | التجمع الوطني الديمقراطي - حمام دباغ",
-  description:
-    "تعرّف على قائمة مترشحي التجمع الوطني الديمقراطي لبلدية حمام دباغ، ولاية قالمة.",
+  title: profile.siteTitle,
+  description: profile.siteDescription,
+  icons: profile.avatarUrl
+    ? {
+        icon: profile.avatarUrl,
+        apple: profile.avatarUrl,
+      }
+    : undefined,
   openGraph: {
     type: "website",
-    locale: "ar_DZ",
-    title: "قائمة المترشحين | التجمع الوطني الديمقراطي - حمام دباغ",
-    description:
-      "تعرّف على قائمة مترشحي التجمع الوطني الديمقراطي لبلدية حمام دباغ، ولاية قالمة.",
-    ...(previewImage ? { images: previewImage } : {}),
+    locale: "ar",
+    title: profile.siteTitle,
+    description: profile.siteDescription,
+    images: profile.avatarUrl
+      ? [{ url: profile.avatarUrl, width: 170, height: 170, alt: profile.name }]
+      : undefined,
   },
   twitter: {
-    card: "summary_large_image",
-    title: "قائمة المترشحين | التجمع الوطني الديمقراطي - حمام دباغ",
-    description:
-      "قائمة مترشحي التجمع الوطني الديمقراطي لبلدية حمام دباغ، ولاية قالمة.",
-    ...(metadataBase ? { images: ["/images/rnd-logo.jpg"] } : {}),
+    card: "summary",
+    title: profile.siteTitle,
+    description: profile.siteDescription,
+    images: profile.avatarUrl ? [profile.avatarUrl] : undefined,
   },
 };
 
