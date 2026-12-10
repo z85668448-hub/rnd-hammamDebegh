@@ -1,4 +1,5 @@
 export type LinkIcon =
+  | "services"
   | "course"
   | "offer"
   | "gift"
@@ -90,20 +91,51 @@ export type SocialLink = {
 export const profile: ProfileConfig = {
   name: "aimen.dev",
   handle: "",
-  bio: "دورات عملية في البرمجة والتطوير، مع أفضل الأدوات والموارد المختارة لمشروعك القادم.",
+  bio: "مطور ويب | خدمات تصميم المواقع والمتاجر، دورات عملية، وأدوات مختارة للمطورين.",
   initials: "AD",
   avatarUrl: "/avatar.png",
   footerNote: "بعض الروابط قد تكون روابط تابعة (أفلييت) دون أي تكلفة إضافية عليك.",
-  siteTitle: "aimen.dev | الدورات والموارد والروابط",
-  siteDescription: "كل دورات وموارد وروابط aimen.dev في مكان واحد.",
+  siteTitle: "aimen.dev | تصميم مواقع، دورات وموارد للمطورين",
+  siteDescription:
+    "مطور ويب — خدمات تصميم المواقع والمتاجر الإلكترونية، دورات عملية، منتجات رقمية وأدوات مختارة للمطورين.",
 };
 
 /**
  * الأقسام الرئيسية في الصفحة الأولى.
- * عند الضغط على أي خانة، ينتقل الزائر إلى صفحة فرعية (مثل /courses) تعرض الروابط داخل items.
+ * عند الضغط على أي خانة، ينتقل الزائر إلى صفحة فرعية (مثل /services أو /courses) تعرض الروابط داخل items.
  * أضف روابطك لاحقًا داخل حقل href لكل عنصر في items.
  */
 export const categories: BioCategory[] = [
+  {
+    slug: "services",
+    title: "تصميم مواقع ومتاجر إلكترونية",
+    description: "تصفح معرض أعمالي أو اطلب موقعك الخاص الآن.",
+    pageIntro:
+      "أصمم وأطوّر مواقع سريعة ومتاجر إلكترونية احترافية متجاوبة مع جميع الشاشات ومهيأة للنمو.",
+    icon: "services",
+    badge: "متاح للعمل",
+    featured: true,
+    items: [
+      {
+        id: "service-portfolio",
+        title: "تصفح معرض أعمالي",
+        description: "نماذج حقيقية لمواقع ومتاجر وصفحات هبوط تم تنفيذها",
+        href: "",
+        icon: "services",
+        badge: "أعمالي",
+      },
+      {
+        id: "service-order",
+        title: "اطلب موقعك أو متجرك الخاص الآن",
+        description:
+          "تواصل معي مباشرة لمناقشة فكرة مشروعك ومعرفة التكلفة ومدة التنفيذ",
+        /** يمكنك استبدال "/contact" لاحقًا برابط واتساب أو نموذج الطلب المباشر */
+        href: "/contact",
+        icon: "chat",
+        badge: "للعملاء",
+      },
+    ],
+  },
   {
     slug: "courses",
     title: "دوراتي",
@@ -111,7 +143,6 @@ export const categories: BioCategory[] = [
     pageIntro: "اختر الدورة المناسبة لمستواك وابدأ التعلم خطوة بخطوة.",
     icon: "course",
     badge: "ابدأ هنا",
-    featured: true,
     /**
      * ملاحظة: صفحة /courses تستخدم واجهة عرض وبيع الدورات المخصصة
      * وتقرأ بياناتها من ملف data/courses.ts
@@ -133,9 +164,9 @@ export const categories: BioCategory[] = [
   },
   {
     slug: "offers",
-    title: "أفضل عروض الأفلييت",
-    description: "توصيات وأدوات مختارة بعناية",
-    pageIntro: "أفضل الأدوات والخدمات التي أستخدمها وأنصح بها مع عروض حصرية.",
+    title: "أدوات أنصح بها",
+    description: "توصيات وأدوات مختارة بعناية لمشاريعك",
+    pageIntro: "أفضل الأدوات والخدمات التي أستخدمها يوميًا وأنصح بها لمشاريعك.",
     icon: "offer",
     items: [
       {

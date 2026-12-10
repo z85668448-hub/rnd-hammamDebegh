@@ -6,6 +6,7 @@ import { categories, getCategoryBySlug, profile } from "@/data/links";
 import {
   ArrowRightIcon,
   ArrowUpLeftIcon,
+  ChevronLeftIcon,
   LinkCategoryIcon,
 } from "../components/icons";
 import { ShareButton } from "../components/ShareButton";
@@ -120,6 +121,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             visibleItems.map((item) => {
               const href = item.href.trim();
               const isActive = href.length > 0;
+              const isInternalLink = href.startsWith("/");
               const isDirectProtocol =
                 href.startsWith("mailto:") || href.startsWith("tel:");
               const cardClass = [
@@ -152,13 +154,25 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
                   {isActive ? (
                     <span className="card-arrow" aria-hidden="true">
-                      <ArrowUpLeftIcon className="icon-sm" />
+                      {isInternalLink ? (
+                        <ChevronLeftIcon className="icon-sm" />
+                      ) : (
+                        <ArrowUpLeftIcon className="icon-sm" />
+                      )}
                     </span>
                   ) : (
                     <span className="card-soon">قريبًا</span>
                   )}
                 </>
               );
+
+              if (isActive && isInternalLink) {
+                return (
+                  <Link key={item.id} href={href} className={cardClass}>
+                    {cardInner}
+                  </Link>
+                );
+              }
 
               if (isActive) {
                 return (

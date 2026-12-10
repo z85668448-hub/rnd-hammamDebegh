@@ -12,6 +12,24 @@ export function LinkCategoryIcon({
   className?: string;
 }) {
   switch (name) {
+    case "services":
+      return (
+        <svg
+          className={className}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="12" rx="2" />
+          <path d="M2 20h20" />
+          <path d="m9 9-2 2 2 2" />
+          <path d="m15 9 2 2-2 2" />
+        </svg>
+      );
     case "course":
       return (
         <svg
