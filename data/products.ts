@@ -57,6 +57,20 @@ export const productsStore: ProductsStoreConfig = {
  */
 export const digitalProducts: DigitalProduct[] = [
   {
+    id: "ai-web-building-guide-complete",
+    title: "دليل البناء بالذكاء الاصطناعي لغير المبرمجين (الطبعة الكاملة الموسّعة)",
+    description:
+      "مرجعك العملي الكامل لفهم خريطة الويب، وهندسة فكرتك، وتوجيه أدوات الذكاء الاصطناعي بـ 16 قالبًا جاهزًا، مع مشروع تطبيقي كامل، وربط الدفع والنماذج دون كود، حتى إطلاق موقعك الحي على الإنترنت.",
+    price: "",
+    category: "كتاب رقمي",
+    format: "PDF · 10 فصول تطبيقية + 16 قالبًا جاهزًا",
+    imageUrl: "/products/ai-web-building-guide-complete.jpg",
+    badge: "متاح الآن",
+    featured: true,
+    available: true,
+    buyUrl: "https://payhip.com/b/jl50D",
+  },
+  {
     id: "nextjs-security-auth-starter-kit",
     title: "Next.js Security & Auth Starter Kit",
     description:

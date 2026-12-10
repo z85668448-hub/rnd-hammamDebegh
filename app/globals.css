@@ -1048,6 +1048,62 @@ button {
   font-size: 13px;
 }
 
+/* Free Resources (/resources) */
+.resource-free-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.resource-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.resource-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 120ms ease;
+}
+
+.resource-preview-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+}
+
+.resource-preview-btn:active {
+  transform: scale(0.98);
+  background: var(--surface-active);
+}
+
+.resource-preview-btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
 @media (min-width: 640px) {
   .bio-page {
     padding-top: 36px;
@@ -1074,6 +1130,7 @@ button {
   .product-card,
   .product-cover,
   .course-buy-btn,
+  .resource-preview-btn,
   .course-modal-close,
   .course-modal-cta,
   .course-modal-secondary {
@@ -1088,6 +1145,7 @@ button {
   .bio-card.is-active:active,
   .bio-card.is-active:hover .card-arrow,
   .course-buy-btn:active,
+  .resource-preview-btn:active,
   .course-modal-cta:active,
   .product-cover-link:hover .product-cover {
     transform: none;

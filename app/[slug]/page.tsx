@@ -21,7 +21,8 @@ export function generateStaticParams() {
         !category.hidden &&
         !category.directHref?.trim() &&
         category.slug !== "courses" &&
-        category.slug !== "products"
+        category.slug !== "products" &&
+        category.slug !== "resources"
     )
     .map((category) => ({ slug: category.slug }));
 }
