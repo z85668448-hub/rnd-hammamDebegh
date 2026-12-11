@@ -120,7 +120,7 @@ export const categories: BioCategory[] = [
         id: "service-portfolio",
         title: "تصفح معرض أعمالي",
         description: "نماذج حقيقية لمواقع ومتاجر وصفحات هبوط تم تنفيذها",
-        href: "",
+        href: "/portfolio",
         icon: "services",
         badge: "أعمالي",
       },
@@ -129,8 +129,7 @@ export const categories: BioCategory[] = [
         title: "اطلب موقعك أو متجرك الخاص الآن",
         description:
           "تواصل معي مباشرة لمناقشة فكرة مشروعك ومعرفة التكلفة ومدة التنفيذ",
-        /** يمكنك استبدال "/contact" لاحقًا برابط واتساب أو نموذج الطلب المباشر */
-        href: "/contact",
+        href: "/order",
         icon: "chat",
         badge: "للعملاء",
       },
