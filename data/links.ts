@@ -165,29 +165,57 @@ export const categories: BioCategory[] = [
   {
     slug: "offers",
     title: "أدوات أنصح بها",
-    description: "توصيات وأدوات مختارة بعناية لمشاريعك",
-    pageIntro: "أفضل الأدوات والخدمات التي أستخدمها يوميًا وأنصح بها لمشاريعك.",
+    description: "الأدوات والمنصات التي أستخدمها فعليًا في مشاريعي",
+    pageIntro:
+      "مجموعة الأدوات والاستضافات التي أعتمدها يوميًا في بناء ونشر مشاريعي ومشاريع عملائي.",
     icon: "offer",
     items: [
       {
-        id: "offer-1",
-        title: "استضافة Hostinger السريعة",
+        id: "offer-web-hosting",
+        title: "استضافة Hostinger للمواقع",
         description:
-          "استضافة سحابية سريعة وموثوقة لإطلاق موقعك أو متجرك بسهولة — احصل على خصم إضافي 20% فوري عبر هذا الرابط.",
-        href: "https://www.hostinger.com/cart?product=hosting%3Acloud_economy&period=12&referral_type=cart_link&REFERRALCODE=2SHAYMENKLWD&referral_id=01a26520-e18d-768f-b1d7-98c53036cb37",
+          "الاستضافة الاقتصادية التي أعتمدها لعملائي ومشاريع الويب (مواقع غير محدودة ومساحة 50 GB NVMe).",
+        href: "https://www.hostinger.com/cart?product=hosting%3Aunlimited&period=12&referral_type=cart_link&REFERRALCODE=2SHAYMENKLWD&referral_id=01a26540-3b76-771e-8acb-17b48e319a84",
         icon: "offer",
-        badge: "خصم 20%",
+        badge: "أستخدمها لمشاريعي",
         sponsored: true,
       },
       {
-        id: "offer-2",
+        id: "offer-ai-automation",
         title: "تطبيقات أتمتة الذكاء الاصطناعي (Hostinger)",
         description:
-          "استضافة جاهزة لتشغيل أدوات وأتمتة الذكاء الاصطناعي بدون إعداد خادم، مع ربط مدمج لواتساب وتيليجرام وخصم إضافي 20%.",
+          "بيئة جاهزة لتشغيل أدوات الأتمتة وربط واتساب وتيليجرام بسهولة دون تعقيد إعداد الخوادم.",
         href: "https://www.hostinger.com/cart?product=dockerhosting%3Astarter&period=12&referral_type=cart_link&REFERRALCODE=2SHAYMENKLWD&referral_id=01a2652c-3092-7841-8f00-da5b45529082&vps_application_id=245",
         icon: "services",
-        badge: "خصم 20%",
+        badge: "موصى به",
         sponsored: true,
+      },
+      {
+        id: "tool-vercel",
+        title: "Vercel — نشر سريع لمواقع الويب",
+        description:
+          "أفضل منصة مجانية لنشر مشاريع Next.js و React بسرعة عالية وربط مباشر مع GitHub.",
+        href: "https://vercel.com",
+        icon: "link",
+        badge: "مجاني",
+      },
+      {
+        id: "tool-github",
+        title: "GitHub — استضافة وإدارة الكود",
+        description:
+          "المنصة الأساسية لحفظ مشاريعك البرمجية، بناء معرض أعمالك التقني، والنشر التلقائي.",
+        href: "https://github.com",
+        icon: "book",
+        badge: "أساسي",
+      },
+      {
+        id: "tool-figma",
+        title: "Figma — تصميم واجهات المستخدم (UI)",
+        description:
+          "الأداة التي أستخدمها لتخطيط الواجهات وتصميم الصفحات قبل تحويلها إلى كود.",
+        href: "https://www.figma.com",
+        icon: "bag",
+        badge: "مجاني",
       },
     ],
   },
