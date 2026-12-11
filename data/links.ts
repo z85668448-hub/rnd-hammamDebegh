@@ -171,19 +171,22 @@ export const categories: BioCategory[] = [
     items: [
       {
         id: "offer-1",
-        title: "استضافة ومواقع سريعة للمشاريع",
-        description: "خيار موثوق لإطلاق موقعك أو متجرك بسهولة",
-        href: "",
+        title: "استضافة Hostinger السريعة",
+        description:
+          "استضافة سحابية سريعة وموثوقة لإطلاق موقعك أو متجرك بسهولة — احصل على خصم إضافي 20% فوري عبر هذا الرابط.",
+        href: "https://www.hostinger.com/cart?product=hosting%3Acloud_economy&period=12&referral_type=cart_link&REFERRALCODE=2SHAYMENKLWD&referral_id=01a26520-e18d-768f-b1d7-98c53036cb37",
         icon: "offer",
-        badge: "موصى به",
+        badge: "خصم 20%",
         sponsored: true,
       },
       {
         id: "offer-2",
-        title: "أدوات التصميم والذكاء الاصطناعي",
-        description: "باقة أدوات توفر الوقت وترفع جودة العمل",
-        href: "",
-        icon: "bag",
+        title: "تطبيقات أتمتة الذكاء الاصطناعي (Hostinger)",
+        description:
+          "استضافة جاهزة لتشغيل أدوات وأتمتة الذكاء الاصطناعي بدون إعداد خادم، مع ربط مدمج لواتساب وتيليجرام وخصم إضافي 20%.",
+        href: "https://www.hostinger.com/cart?product=dockerhosting%3Astarter&period=12&referral_type=cart_link&REFERRALCODE=2SHAYMENKLWD&referral_id=01a2652c-3092-7841-8f00-da5b45529082&vps_application_id=245",
+        icon: "services",
+        badge: "خصم 20%",
         sponsored: true,
       },
     ],
