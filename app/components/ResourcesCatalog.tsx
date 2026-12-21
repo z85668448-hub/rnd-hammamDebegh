@@ -29,6 +29,7 @@ export function ResourcesCatalog({
         const downloadUrl = resource.downloadUrl.trim();
         const isAvailable = resource.available !== false && downloadUrl.length > 0;
         const isLocalFile = downloadUrl.startsWith("/");
+        const isWebsite = resource.actionType === "website";
         const imageSrc = resource.imageUrl?.trim() ?? "";
 
         return (
@@ -99,6 +100,20 @@ export function ResourcesCatalog({
                 >
                   قريبًا
                 </span>
+              ) : isWebsite ? (
+                <div className="resource-actions">
+                  <a
+                    href={downloadUrl}
+                    className="course-buy-btn product-buy-btn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>
+                      {resource.actionLabel?.trim() || config.visitButtonLabel}
+                    </span>
+                    <ArrowUpLeftIcon className="icon-sm" />
+                  </a>
+                </div>
               ) : (
                 <div className="resource-actions">
                   <a

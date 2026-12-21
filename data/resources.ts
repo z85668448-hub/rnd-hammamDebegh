@@ -16,6 +16,14 @@ export type FreeResource = {
   /** تمييز بطاقة المورد بصريًا */
   featured?: boolean;
   /**
+   * نوع الإجراء:
+   * - "download" (افتراضي): ملف قابل للقراءة والتحميل (مثل PDF)
+   * - "website": موقع أو أداة ويب تفتح في نافذة جديدة
+   */
+  actionType?: "download" | "website";
+  /** نص مخصص لزر الفتح/الزيارة (اختياري) */
+  actionLabel?: string;
+  /**
    * رابط الملف داخل مجلد public (مثل /resources/file.pdf) أو رابط خارجي.
    * إذا تُرك فارغًا "" يظهر المورد بحالة "قريبًا".
    */
@@ -37,6 +45,8 @@ export type ResourcesStoreConfig = {
   downloadButtonLabel: string;
   /** نص زر القراءة/المعاينة */
   previewButtonLabel: string;
+  /** نص زر زيارة الموقع للموارد التي تكون عبارة عن روابط ويب */
+  visitButtonLabel: string;
   /** ملاحظة مختصرة أسفل الوصف */
   trustNote: string;
 };
@@ -46,6 +56,7 @@ export const resourcesStore: ResourcesStoreConfig = {
   intro: "ملفات وقوالب وكتب مجانية تساعدك على التعلم وتنفيذ مشاريعك بسرعة.",
   downloadButtonLabel: "تحميل PDF",
   previewButtonLabel: "قراءة",
+  visitButtonLabel: "زيارة الموقع",
   trustNote: "تحميل مجاني ومباشر · بدون تسجيل",
 };
 
@@ -54,6 +65,19 @@ export const resourcesStore: ResourcesStoreConfig = {
  * أضف الملفات داخل مجلد public/resources/ وحدّث الروابط هنا في أي وقت.
  */
 export const freeResources: FreeResource[] = [
+  {
+    id: "web-dev-30-challenges-codes",
+    title: "أكواد سلسلة الـ 30 تحدّيًا في تطوير الويب",
+    description:
+      "مكتبة تفاعلية تضم جميع أكواد سلسلة تيك توك (HTML و CSS و JavaScript) جاهزة للنسخ بضغطة زر، مع إمكانية البحث برقم الحلقة أو الخاصية وحفظ الحلقات المفضلة.",
+    category: "مكتبة أكواد",
+    format: "موقع تفاعلي · 30 حلقة (HTML · CSS · JS)",
+    badge: "جديد",
+    featured: true,
+    actionType: "website",
+    available: true,
+    downloadUrl: "https://code-lyart-mu.vercel.app/",
+  },
   {
     id: "ai-web-building-guide-for-non-programmers",
     title: "دليل البناء بالذكاء الاصطناعي لغير المبرمجين",
