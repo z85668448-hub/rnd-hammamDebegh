@@ -16,6 +16,13 @@ export type ProjectLinkItem = {
  * أضف رابط كل مشروع باستخدام نفس معرف المشروع (Project ID) المستخدم في ملفي الصور والوصف.
  */
 export const projectLinks: Record<string, ProjectLinkItem> = {
+  "zafaf-studio": {
+    liveUrl: "/zafaf-studio",
+    liveLabel: "معاينة وتحميل التطبيق",
+    secondaryUrl:
+      "https://github.com/z85668448-hub/zafaf-studio-releases/releases/download/v2.0.0/Zafaf-Studio-Setup-2.0.0-x64.exe",
+    secondaryLabel: "تحميل مباشر (Windows)",
+  },
   "byte-hub": {
     liveUrl: "https://e-com-pc-store.vercel.app/fr",
     liveLabel: "زيارة المتجر",

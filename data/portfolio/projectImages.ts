@@ -14,6 +14,14 @@ export type ProjectImageItem = {
  * أضف صورة واحدة أو أكثر لكل مشروع باستخدام نفس معرف المشروع (Project ID) المستخدم في ملفي الروابط والوصف.
  */
 export const projectImages: Record<string, ProjectImageItem[]> = {
+  "zafaf-studio": [
+    {
+      src: "/portfolio/zafaf-studio/studio.jpg",
+      alt: "واجهة تطبيق Zafaf Studio AI v2.0.0 لخطط الأعراس الجزائرية وعلامات التصديرة",
+      width: 1024,
+      height: 746,
+    },
+  ],
   "byte-hub": [
     {
       src: "/portfolio/byte-hub/hero.jpg",

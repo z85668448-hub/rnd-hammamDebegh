@@ -24,6 +24,24 @@ export type ProjectDescriptionItem = {
  * أضف وصف كل مشروع باستخدام معرف فريد (Project ID) يتطابق مع ملفي الروابط والصور.
  */
 export const projectDescriptions: Record<string, ProjectDescriptionItem> = {
+  "zafaf-studio": {
+    title: "تطبيق زفاف ستوديو AI v2.0.0 لمونتاج الأعراس بالذكاء الاصطناعي المحلي",
+    description:
+      "تطبيق سطح مكتب مستقل لنظام Windows x64 يعمل 100% بدون إنترنت بـ Electron وReact وFFmpeg (NVENC) ونماذج CLIP وYOLOS ONNX المحلية؛ يفرز خام الأعراس الضخم (10GB–80GB) دون نسخ الملفات، يضم 6 خطط مخصصة للأعراس الجزائرية مع علامات التصديرة، ويصدّر MP4 ومشاريع DaVinci Resolve وPremiere XML وFCPXML وEDL.",
+    clientValue:
+      "يختصر ساعات من فرز خام الأعراس مع خصوصية كاملة على جهاز الاستوديو دون رفع صور أو فيديوهات العملاء للسحابة.",
+    category: "تطبيق سطح مكتب AI",
+    badge: "تجربة مجانية 14 يوماً",
+    note: "يعمل 100% بدون إنترنت — النسخة التجريبية متاحة للتحميل المباشر مع معاينة تفاعلية بالمتصفح.",
+    tags: [
+      "Windows Desktop",
+      "CLIP + YOLOS ONNX",
+      "NVIDIA NVENC",
+      "DaVinci / Premiere XML",
+      "100% Offline",
+    ],
+    featured: true,
+  },
   "byte-hub": {
     title: "متجر Byte Hub للحواسيب وعتاد الألعاب",
     description:
