@@ -11,6 +11,8 @@ export type LinkIcon =
 
 export type SocialPlatform =
   | "tiktok"
+  | "threads"
+  | "facebook"
   | "instagram"
   | "youtube"
   | "x"
@@ -241,22 +243,29 @@ export const categories: BioCategory[] = [
       {
         id: "contact-tiktok",
         title: "حساب TikTok",
-        description: "شروحات سريعة ومحتوى تقني يومي",
-        href: "",
+        description: "شروحات سريعة ومحتوى تقني يومي (@aimendev98)",
+        href: "https://www.tiktok.com/@aimendev98",
         icon: "video",
       },
       {
-        id: "contact-instagram",
-        title: "حساب Instagram",
-        description: "تحديثات قصيرة وتواصل مباشر",
-        href: "",
+        id: "contact-threads",
+        title: "حساب Threads",
+        description: "تحديثات قصيرة وتواصل مباشر (@aimenkaour198)",
+        href: "https://www.threads.com/@aimenkaour198",
+        icon: "chat",
+      },
+      {
+        id: "contact-facebook",
+        title: "صفحة Facebook",
+        description: "متابعة الأعمال والتواصل المباشر عبر فيسبوك",
+        href: "https://www.facebook.com/share/1A7zJ2Mef8/",
         icon: "chat",
       },
       {
         id: "contact-direct",
-        title: "تواصل للأعمال والاستفسارات",
-        description: "واتساب أو البريد الإلكتروني للتعاون والاستشارات",
-        href: "",
+        title: "تواصل للأعمال والاستشارات",
+        description: "البريد الإلكتروني المباشر: aymenka144@gmail.com",
+        href: "mailto:aymenka144@gmail.com",
         icon: "link",
       },
     ],
@@ -272,11 +281,12 @@ export function getCategoryBySlug(slug: string): BioCategory | undefined {
  * (تظهر الأيقونة تلقائيًا بمجرد وضع الرابط في href).
  */
 export const socials: SocialLink[] = [
-  { platform: "tiktok", label: "تيك توك", href: "" },
-  { platform: "instagram", label: "إنستغرام", href: "" },
+  { platform: "tiktok", label: "تيك توك", href: "https://www.tiktok.com/@aimendev98" },
+  { platform: "threads", label: "ثريدز", href: "https://www.threads.com/@aimenkaour198" },
+  { platform: "facebook", label: "فيسبوك", href: "https://www.facebook.com/share/1A7zJ2Mef8/" },
   { platform: "youtube", label: "يوتيوب", href: "" },
   { platform: "x", label: "إكس", href: "" },
   { platform: "whatsapp", label: "واتساب", href: "" },
   { platform: "telegram", label: "تيليجرام", href: "" },
-  { platform: "email", label: "البريد الإلكتروني", href: "" },
+  { platform: "email", label: "البريد الإلكتروني", href: "mailto:aymenka144@gmail.com" },
 ];
