@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل برومبتات الخوارزميات لمبرمجي الويب × AI (10 برومبتات جاهزة)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-navy: #0a0f1e;
+      --bg-card: rgba(17, 24, 45, 0.78);
+      --border-glow: rgba(59, 130, 246, 0.28);
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --accent-emerald: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-navy);
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.15) 0%, transparent 42%),
+        linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+      background-attachment: fixed;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow: 0 14px 36px rgba(59, 130, 246, 0.14);
+    }
+
+    .glass-card.is-done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(14, 30, 42, 0.82);
+    }
+
+    .neon-pill {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(139, 92, 246, 0.22));
+      border: 1px solid rgba(96, 165, 250, 0.4);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #7c3aed);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .prompt-box {
+      direction: ltr;
+      text-align: left;
+      background: rgba(6, 10, 22, 0.88);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+    }
+
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      background: rgba(5, 8, 18, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    .toast {
+      transform: translateY(24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-500/30 selection:text-white">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-blue-500/20 bg-[#0a0f1e]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/25 shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+            خوارزميات الويب × AI
+          </h1>
+          <p class="text-xs text-slate-400">مكتبة الـ 10 برومبتات الجاهزة لبناء مواقع احترافية</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="scrollBuilderBtn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-purple-500/40 bg-purple-500/15 text-purple-200 hover:bg-purple-500/25 transition">
+          مولّد برومبت لمشروعك
+        </button>
+        <button id="copyAllMasterBtn" type="button" class="btn-primary px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 shadow-lg shadow-blue-500/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>نسخ البرومبت الشامل</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-7 space-y-6">
+    <!-- Hero & Progress Banner -->
+    <section class="glass-card rounded-2xl p-5 sm:p-7 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <span class="neon-pill inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold text-blue-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            دليل المبتدئين التفاعلي · الحلقات #01 إلى #10 بالترتيب
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+            كيف تجبر الذكاء الاصطناعي على كتابة كود ويب سريع وآمن؟
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            انسخ البرومبت المناسب من القائمة بالترتيب وألصقه في <span class="text-blue-300 font-semibold">ChatGPT</span> أو <span class="text-purple-300 font-semibold">Cursor</span> أو <span class="text-emerald-300 font-semibold">Gemini</span> قبل اعتماد الكود في موقعك. يمكنك التبديل بين <strong class="text-white">البرومبت السريع</strong> (من الفيديوهات) و<strong class="text-white">البرومبت الاحترافي المفصّل</strong> للمبتدئين.
+          </p>
+        </div>
+
+        <!-- Progress Box -->
+        <div class="w-full lg:w-80 rounded-2xl bg-[#070b17]/90 border border-blue-500/25 p-4 space-y-3 shrink-0">
+          <div class="flex items-center justify-between text-sm">
+            <span class="font-bold text-slate-200">تقدّم تطبيقك في المشروع</span>
+            <span id="progressCounter" class="font-mono-code font-bold text-emerald-400">0 / 10</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="progressBar" class="h-full rounded-full bg-gradient-to-l from-emerald-400 via-blue-500 to-purple-500 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span id="progressHint">علّم على كل برومبت بعد تطبيقه</span>
+            <button id="resetProgressBtn" type="button" class="text-slate-400 hover:text-rose-400 underline transition">إعادة ضبط</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls: Search, Global Mode Toggle & Category Filters -->
+    <section class="glass-card rounded-2xl p-4 space-y-4">
+      <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="ابحث عن خوارزمية أو مشكلة... (مثل: بطء، بحث، API، Cache، Big O)"
+            class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-[#070b17] border border-slate-700/80 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition"
+          />
+        </div>
+
+        <!-- Global Prompt Detail Toggle -->
+        <div class="inline-flex rounded-xl bg-[#070b17] border border-slate-700/80 p-1 shrink-0" role="group" aria-label="مستوى تفصيل البرومبت">
+          <button id="modeProBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white">
+            البرومبت الاحترافي (مفصّل)
+          </button>
+          <button id="modeQuickBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">
+            البرومبت السريع (الفيديو)
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryFilters" class="flex flex-wrap gap-2">
+        <button type="button" data-category="all" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-700 bg-slate-900/70 text-slate-200 transition">
+          الكل (10)
+        </button>
+        <button type="button" data-category="performance" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-700 bg-slate-900/70 text-slate-200 hover:border-blue-400 transition">
+          الأداء والسرعة (4)
+        </button>
+        <button type="button" data-category="ui" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-700 bg-slate-900/70 text-slate-200 hover:border-blue-400 transition">
+          الواجهة والتجربة (4)
+        </button>
+        <button type="button" data-category="security-ai" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-700 bg-slate-900/70 text-slate-200 hover:border-blue-400 transition">
+          الأمان والذكاء الاصطناعي (2)
+        </button>
+      </div>
+    </section>
+
+    <!-- Prompts Grid -->
+    <section id="promptsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5" aria-live="polite"></section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden glass-card rounded-2xl p-10 text-center space-y-3">
+      <p class="text-lg font-bold text-slate-200">لا توجد نتائج مطابقة لبحثك</p>
+      <p class="text-sm text-slate-400">جرّب البحث بكلمة أخرى أو اضغط على «الكل» لعرض البرومبتات العشرة.</p>
+      <button id="clearFiltersBtn" type="button" class="btn-primary px-4 py-2 rounded-xl text-sm font-bold text-white">
+        عرض جميع البرومبتات
+      </button>
+    </div>
+
+    <!-- Custom Project Prompt Builder -->
+    <section id="customBuilderSection" class="glass-card rounded-2xl p-5 sm:p-7 space-y-5 border-purple-500/35">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-bold text-purple-300 mb-1">أداة عملية للمبتدئين</span>
+          <h3 class="text-xl font-extrabold text-white">مولّد برومبت مخصّص لمشروعك</h3>
+          <p class="text-sm text-slate-300 mt-1">اختر التقنية التي تبني بها موقعك، وسنجمع لك تلقائياً البرومبتات المعلّمة (أو جميع البرومبتات العشرة) في برومبت واحد جاهز للنسخ في بداية مشروعك.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <label for="stackSelect" class="block text-xs font-bold text-slate-300">تقنية موقعك الحالية:</label>
+          <select id="stackSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-[#070b17] border border-slate-700 text-sm text-white focus:outline-none focus:border-purple-500">
+            <option value="React / Next.js + TypeScript">React / Next.js + TypeScript</option>
+            <option value="HTML / CSS / Vanilla JavaScript">HTML / CSS / Vanilla JavaScript</option>
+            <option value="Node.js / Express + PostgreSQL / MongoDB">Node.js / Express + قاعدة بيانات</option>
+            <option value="Laravel / PHP + MySQL">Laravel / PHP + MySQL</option>
+            <option value="WordPress / WooCommerce">WordPress / WooCommerce</option>
+          </select>
+        </div>
+
+        <div class="space-y-2">
+          <label for="scopeSelect" class="block text-xs font-bold text-slate-300">ما البرومبتات التي تريد تضمينها؟</label>
+          <select id="scopeSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-[#070b17] border border-slate-700 text-sm text-white focus:outline-none focus:border-purple-500">
+            <option value="all">جميع البرومبتات العشرة (#01 إلى #10)</option>
+            <option value="pending">فقط التي لم أطبّقها بعد</option>
+            <option value="done">فقط التي علّمت عليها (تم التطبيق)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-300">معاينة البرومبت المخصّص (جاهز للنسخ في ChatGPT / Cursor / Gemini):</span>
+          <button id="copyCustomBuilderBtn" type="button" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold text-white flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>نسخ البرومبت المخصّص</span>
+          </button>
+        </div>
+        <pre id="customPromptPreview" class="prompt-box font-mono-code text-xs sm:text-sm text-blue-100 p-4 rounded-xl leading-relaxed max-h-72 overflow-y-auto"></pre>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 pb-6">
+      سلسلة خوارزميات مبرمج الويب في عصر الذكاء الاصطناعي · 10 حلقات × 10 برومبتات عملية
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm shadow-2xl flex items-center gap-2" role="status" aria-live="polite">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">تم نسخ البرومبت بنجاح!</span>
+  </div>
+
+  <script>
+    const PROMPTS = [
+      {
+        id: 1,
+        num: '#01',
+        titleEn: 'Big O Notation',
+        titleAr: 'فحص سرعة كود الـ AI قبل النشر',
+        category: 'performance',
+        categoryLabel: 'الأداء والسرعة',
+        complexity: 'O(n) أو أفضل',
+        whenToUse: 'استعمله كخطوة أولى قبل نسخ أي دالة يعالج فيها موقعك قوائم منتجات أو مستخدمين لتتأكد أنها لن تتجمّد عند زيادة البيانات.',
+        quickPrompt: 'Analyze the time complexity of this code and optimize it to O(n) or better.',
+        proPrompt: 'Review this code for a production web app. Analyze its Big O time and space complexity, point out any hidden O(n²) loops or bottlenecks when handling 10,000+ records, and rewrite it to O(n) or O(n log n) with clear comments explaining the improvement.',
+        codeBefore: '// ❌ O(n²): بطء شديد مع زيادة البيانات\nfor (const a of listA) {\n  for (const b of listB) {\n    if (a.id === b.userId) match(a, b);\n  }\n}',
+        codeAfter: '// ✅ O(n): تمريرة واحدة سريعة\nconst mapB = new Map(listB.map(b => [b.userId, b]));\nlistA.forEach(a => mapB.has(a.id) && match(a, mapB.get(a.id)));'
+      },
+      {
+        id: 2,
+        num: '#02',
+        titleEn: 'Hash Maps & Sets',
+        titleAr: 'إنهاء فخ الحلقات المتداخلة في المصفوفات',
+        category: 'performance',
+        categoryLabel: 'الأداء والسرعة',
+        complexity: 'O(1) Lookup',
+        whenToUse: 'عند ربط جدولين (مثل المستخدمين والطلبات أو المنتجات والفئات) أو إزالة التكرار من مصفوفة كبيرة داخل صفحتك.',
+        quickPrompt: 'Replace nested loops with a Map or Set for O(1) lookups.',
+        proPrompt: 'Refactor all nested array lookups (such as .find(), .filter(), or .includes() inside .map() or loops) to use JavaScript Map or Set for constant-time O(1) lookups. Keep the code clean, readable, and beginner-friendly.',
+        codeBefore: '// ❌ يبحث من الصفر مع كل مستخدم\nconst result = users.map(u => ({\n  ...u,\n  order: orders.find(o => o.userId === u.id)\n}));',
+        codeAfter: '// ✅ وصول فوري O(1) عبر Map\nconst orderMap = new Map(orders.map(o => [o.userId, o]));\nconst result = users.map(u => ({ ...u, order: orderMap.get(u.id) }));'
+      },
+      {
+        id: 3,
+        num: '#03',
+        titleEn: 'Debounce & Throttle',
+        titleAr: 'إيقاف نزيف طلبات الـ API والبحث',
+        category: 'ui',
+        categoryLabel: 'الواجهة والتجربة',
+        complexity: 'تقليل الطلبات -90%',
+        whenToUse: 'في أي شريط بحث حي (Live Search) أو أحداث التمرير (Scroll) وتغيير حجم الشاشة (Resize) لتقليل الضغط على السيرفر وتوفير رصيد الـ API.',
+        quickPrompt: 'Add a 300ms debounce to the search input and throttle the scroll listener.',
+        proPrompt: 'Add a clean 300ms debounce to all search/filter input handlers (canceling stale requests with AbortController) and apply a 100ms throttle to scroll and resize event listeners so the UI stays smooth and API calls are minimized.',
+        codeBefore: '// ❌ يرسل طلب API مع كل حرف يُكتب!\ninput.addEventListener("input", (e) => {\n  fetch(`/api/search?q=${e.target.value}`);\n});',
+        codeAfter: '// ✅ يرسل طلباً واحداً بعد توقف الكتابة بـ 300ms\nlet timer;\ninput.addEventListener("input", (e) => {\n  clearTimeout(timer);\n  timer = setTimeout(() => fetch(`/api/search?q=${e.target.value}`), 300);\n});'
+      },
+      {
+        id: 4,
+        num: '#04',
+        titleEn: 'Memoization & LRU Cache',
+        titleAr: 'إضافة ذاكرة مؤقتة ذكية لموقعك',
+        category: 'performance',
+        categoryLabel: 'الأداء والسرعة',
+        complexity: 'استجابة فورية 2ms',
+        whenToUse: 'عندما تتكرر نفس الحسابات الثقيلة في الواجهة أو نفس طلبات البيانات في السيرفر خلال فترة قصيرة.',
+        quickPrompt: 'Implement an LRU cache with a TTL and memoize expensive computations.',
+        proPrompt: 'Add an in-memory LRU Cache with a maximum size limit and TTL (expiration time) for repeated API/database reads, and memoize expensive derived calculations in the frontend so unchanged inputs return instantly without recomputing.',
+        codeBefore: '// ❌ يجلب نفس البيانات من القاعدة في كل زيارة\nasync function getProduct(id) {\n  return await db.products.findUnique({ where: { id } });\n}',
+        codeAfter: '// ✅ يقرأ من الـ Cache أولاً بمللي ثانية\nasync function getProduct(id) {\n  if (cache.has(id)) return cache.get(id);\n  const data = await db.products.findUnique({ where: { id } });\n  cache.set(id, data); return data;\n}'
+      },
+      {
+        id: 5,
+        num: '#05',
+        titleEn: 'Binary Search & DB Indexes',
+        titleAr: 'تسريع البحث وفهارس قواعد البيانات',
+        category: 'performance',
+        categoryLabel: 'الأداء والسرعة',
+        complexity: 'O(log n)',
+        whenToUse: 'عند تصميم جداول قاعدة البيانات (Users, Products, Orders) أو البحث داخل بيانات مرتّبة، حتى لا يقرأ السيرفر الجدول كاملاً.',
+        quickPrompt: 'Add B-Tree indexes on frequently queried columns to prevent full table scans.',
+        proPrompt: 'Audit my database schema and queries. Add B-Tree indexes (including composite indexes where needed) on all columns used in WHERE, JOIN, and ORDER BY clauses to avoid full table scans, and use binary search O(log n) for any client-side lookup on sorted arrays.',
+        codeBefore: '-- ❌ Full Table Scan: يقرأ مليون صف\nSELECT * FROM users WHERE email = "dev@site.com";',
+        codeAfter: '-- ✅ Index Lookup: ~20 خطوة فقط\nCREATE INDEX idx_users_email ON users(email);\nSELECT * FROM users WHERE email = "dev@site.com";'
+      },
+      {
+        id: 6,
+        num: '#06',
+        titleEn: 'Tree Traversal (DFS & BFS)',
+        titleAr: 'إدارة التعليقات المتداخلة والقوائم الشجرية',
+        category: 'ui',
+        categoryLabel: 'الواجهة والتجربة',
+        complexity: 'آمن ضد Stack Overflow',
+        whenToUse: 'عند بناء نظام ردود متداخلة (Nested Comments)، قوائم تصنيفات فرعية، أو هيكل مجلدات دون خطر انهيار الذاكرة.',
+        quickPrompt: 'Traverse this nested tree using iterative DFS/BFS to avoid stack overflow.',
+        proPrompt: 'Handle this hierarchical data (nested comments, categories, or menu tree) safely using an iterative DFS or BFS approach with an explicit stack/queue instead of unbounded recursion, preventing Maximum Call Stack Size Exceeded errors on deep trees.',
+        codeBefore: '// ❌ Recursion غير محدود قد يفجّر الـ Stack\nfunction walk(node) {\n  process(node);\n  node.children.forEach(walk);\n}',
+        codeAfter: '// ✅ Iterative DFS آمن ومستقر\nconst stack = [root];\nwhile (stack.length) {\n  const node = stack.pop(); process(node);\n  if (node.children) stack.push(...node.children);\n}'
+      },
+      {
+        id: 7,
+        num: '#07',
+        titleEn: 'Sliding Window & Cursor Pagination',
+        titleAr: 'بناء Infinite Scroll سريع وثابت الأداء',
+        category: 'ui',
+        categoryLabel: 'الواجهة والتجربة',
+        complexity: 'سرعة ثابتة بكل الصفحات',
+        whenToUse: 'عند عرض خلاصات منشورات أو قوائم منتجات طويلة؛ يمنع بطء الصفحات المتقدمة الذي يسببه OFFSET التقليدي.',
+        quickPrompt: 'Replace offset pagination with cursor-based pagination using an indexed ID.',
+        proPrompt: 'Replace SQL LIMIT/OFFSET pagination with cursor-based pagination using an indexed unique column (like id or created_at). Return items plus nextCursor so deep infinite scrolling stays fast and never skips or duplicates items.',
+        codeBefore: '-- ❌ بطيء جداً في الصفحات العميقة\nSELECT * FROM posts ORDER BY id DESC LIMIT 10 OFFSET 10000;',
+        codeAfter: '-- ✅ قفزة مباشرة عبر Cursor\nSELECT * FROM posts WHERE id < :last_id ORDER BY id DESC LIMIT 10;'
+      },
+      {
+        id: 8,
+        num: '#08',
+        titleEn: 'Rate Limiting (Token Bucket)',
+        titleAr: 'حماية الـ API ومفاتيح الذكاء الاصطناعي',
+        category: 'security-ai',
+        categoryLabel: 'الأمان والذكاء الاصطناعي',
+        complexity: 'حماية 429 ضد البوتات',
+        whenToUse: 'إلزامي قبل نشر أي موقع يحتوي على نماذج تسجيل أو استدعاء APIs مدفوعة (مثل Gemini / OpenAI) لمنع البوتات من استنزاف رصيدك.',
+        quickPrompt: 'Add a Token Bucket rate limiter middleware (Upstash/Redis) on all public API routes.',
+        proPrompt: 'Protect all public API endpoints (especially auth, contact forms, and AI routes) with a Token Bucket rate limiter middleware backed by Redis/Upstash. Return HTTP 429 Too Many Requests with clear Retry-After headers when limits are exceeded.',
+        codeBefore: '// ❌ مفتوح لأي سكربت يرسل 10,000 طلب/دقيقة\nexport async function POST(req) {\n  return await callPaidAI(req);\n}',
+        codeAfter: '// ✅ محمي بسقف طلبات واضح\nconst { success } = await ratelimit.limit(userIp);\nif (!success) return new Response("Too Many Requests", { status: 429 });\nreturn await callPaidAI(req);'
+      },
+      {
+        id: 9,
+        num: '#09',
+        titleEn: 'Trie (Prefix Tree)',
+        titleAr: 'بناء شريط بحث فوري (Autocomplete)',
+        category: 'ui',
+        categoryLabel: 'الواجهة والتجربة',
+        complexity: 'O(L) طول الكلمة فقط',
+        whenToUse: 'عندما يحتوي موقعك على آلاف المنتجات أو المقالات وتريد اقتراحات بحث فورية أثناء الكتابة دون تجميد المتصفح.',
+        quickPrompt: 'Build an autocomplete index using a Trie structure for instant prefix matching.',
+        proPrompt: 'Build a lightweight Trie (Prefix Tree) autocomplete index for my dataset so prefix suggestions resolve in O(L) time (where L is the typed query length) instead of scanning the entire array with .filter() on every keystroke. Limit results to the top 8 matches.',
+        codeBefore: '// ❌ يفحص 50,000 كلمة عند كل حرف\nconst matches = allWords.filter(w => w.startsWith(query));',
+        codeAfter: '// ✅ بحث فوري يعتمد فقط على طول الكلمة\nconst matches = trie.searchPrefix(query, { limit: 8 });'
+      },
+      {
+        id: 10,
+        num: '#10',
+        titleEn: 'Cosine Similarity (Semantic Search)',
+        titleAr: 'إضافة بحث ذكي يفهم المعنى بالـ AI',
+        category: 'security-ai',
+        categoryLabel: 'الأمان والذكاء الاصطناعي',
+        complexity: 'AI Semantic Search',
+        whenToUse: 'لترقية البحث في متجرك أو مدونتك حتى يفهم قصد المستخدم (مثلاً: «حذاء للركض» يعيد «سنيكرز رياضي») بدل مطابقة الحروف فقط.',
+        quickPrompt: 'Generate embeddings and rank results using cosine similarity for semantic search.',
+        proPrompt: 'Implement semantic search for my website content: generate and store normalized vector embeddings for each item once, compute the embedding for the user query, and rank results by Cosine Similarity (fast dot product) returning the top matching items with similarity scores.',
+        codeBefore: '-- ❌ لا يجد «سنيكرز رياضي» عند البحث عن «حذاء ركض»\nSELECT * FROM products WHERE title LIKE "%حذاء ركض%";',
+        codeAfter: '// ✅ يفهم المعنى عبر المتجهات وCosine Similarity\nconst score = dotProduct(normalize(queryVec), normalize(itemVec));\nresults.sort((a, b) => b.score - a.score).slice(0, 5);'
+      }
+    ];
+
+    const STORAGE_KEY = 'aimendev_web_algo_prompts_done_v1';
+    let state = {
+      search: '',
+      category: 'all',
+      detailMode: 'pro', // 'pro' | 'quick'
+      doneIds: new Set(),
+      openCodeIds: new Set()
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.doneIds = new Set(parsed.filter(id => typeof id === 'number'));
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.doneIds)));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('تعذّر النسخ تلقائياً — يمكنك تحديد النص ونسخه يدوياً');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getCategoryBadgeClasses(cat) {
+      if (cat === 'performance') return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      if (cat === 'ui') return 'bg-blue-500/15 text-blue-300 border-blue-500/30';
+      return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+    }
+
+    function updateProgressUI() {
+      const count = state.doneIds.size;
+      const pct = Math.round((count / PROMPTS.length) * 100);
+      document.getElementById('progressCounter').textContent = `${count} / ${PROMPTS.length}`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const hint = document.getElementById('progressHint');
+      if (count === 0) hint.textContent = 'علّم على كل برومبت بعد تطبيقه';
+      else if (count < PROMPTS.length) hint.textContent = `ممتاز! بقي لك ${PROMPTS.length - count} برومبتات لإتمام القائمة`;
+      else hint.textContent = 'أحسنت! طبّقت جميع القواعد العشرة في مشروعك 🏆';
+    }
+
+    function buildCustomPromptText() {
+      const stack = document.getElementById('stackSelect').value;
+      const scope = document.getElementById('scopeSelect').value;
+
+      let selected = PROMPTS;
+      if (scope === 'pending') {
+        selected = PROMPTS.filter(p => !state.doneIds.has(p.id));
+      } else if (scope === 'done') {
+        selected = PROMPTS.filter(p => state.doneIds.has(p.id));
+      }
+
+      if (selected.length === 0) {
+        return `// لا توجد برومبتات في هذا النطاق حالياً.\n// غيّر الاختيار إلى "جميع البرومبتات العشرة" أو علّم على البرومبتات المطلوبة.`;
+      }
+
+      const lines = selected.map((p, idx) => {
+        const text = state.detailMode === 'pro' ? p.proPrompt : p.quickPrompt;
+        return `${idx + 1}. [${p.titleEn}]: ${text}`;
+      });
+
+      return [
+        `Act as a Senior Web Engineer helping me build a fast, secure, and scalable ${stack} project.`,
+        `Whenever you write or review code for my project, strictly follow these algorithmic engineering rules:`,
+        '',
+        ...lines,
+        '',
+        'Explain any performance or security optimizations briefly so I learn as a developer.'
+      ].join('\n');
+    }
+
+    function updateCustomBuilderPreview() {
+      document.getElementById('customPromptPreview').textContent = buildCustomPromptText();
+    }
+
+    function renderPrompts() {
+      const container = document.getElementById('promptsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = PROMPTS.filter(p => {
+        const matchesCat = state.category === 'all' || p.category === state.category;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [
+          p.num, p.titleEn, p.titleAr, p.categoryLabel,
+          p.whenToUse, p.quickPrompt, p.proPrompt, p.complexity
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      container.innerHTML = filtered.map(p => {
+        const isDone = state.doneIds.has(p.id);
+        const isCodeOpen = state.openCodeIds.has(p.id);
+        const activePrompt = state.detailMode === 'pro' ? p.proPrompt : p.quickPrompt;
+        const badgeCls = getCategoryBadgeClasses(p.category);
+
+        return `
+          <article class="glass-card ${isDone ? 'is-done' : ''} rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3.5">
+              <!-- Card Header -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="neon-pill font-mono-code px-2.5 py-0.5 rounded-full text-xs font-bold text-blue-200">${p.num}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}">${p.categoryLabel}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-mono-code bg-slate-800/90 text-slate-300 border border-slate-700/70">${escapeHtml(p.complexity)}</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-white leading-snug">
+                    <span class="text-blue-300 font-mono-code text-base">${escapeHtml(p.titleEn)}</span>
+                    <span class="text-slate-500 mx-1">·</span>
+                    <span>${escapeHtml(p.titleAr)}</span>
+                  </h3>
+                </div>
+
+                <!-- Done Checkbox -->
+                <button
+                  type="button"
+                  data-action="toggle-done"
+                  data-id="${p.id}"
+                  aria-pressed="${isDone ? 'true' : 'false'}"
+                  class="shrink-0 px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition ${
+                    isDone
+                      ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300'
+                      : 'bg-slate-900/80 border-slate-700 text-slate-300 hover:border-blue-400'
+                  }"
+                >
+                  <span class="w-4 h-4 rounded flex items-center justify-center border ${
+                    isDone ? 'bg-emerald-400 border-emerald-400 text-slate-950' : 'border-slate-500'
+                  }">
+                    ${isDone ? '✓' : ''}
+                  </span>
+                  <span>${isDone ? 'مطبّق' : 'تطبيق'}</span>
+                </button>
+              </div>
+
+              <!-- Beginner Use Case -->
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed bg-slate-900/55 border border-slate-800 rounded-xl p-3">
+                <strong class="text-blue-300">متى تحتاجه؟</strong> ${escapeHtml(p.whenToUse)}
+              </p>
+
+              <!-- Prompt Box -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-purple-300">
+                    ${state.detailMode === 'pro' ? 'البرومبت الاحترافي (جاهز للنسخ):' : 'البرومبت السريع (من الفيديو):'}
+                  </span>
+                  <button
+                    type="button"
+                    data-action="copy-prompt"
+                    data-id="${p.id}"
+                    class="btn-primary px-3 py-1.5 rounded-lg text-xs font-bold text-white flex items-center gap-1.5"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>نسخ البرومبت</span>
+                  </button>
+                </div>
+                <pre class="prompt-box font-mono-code text-xs sm:text-[13px] text-blue-100 p-3.5 rounded-xl leading-relaxed">${escapeHtml(activePrompt)}</pre>
+              </div>
+            </div>
+
+            <!-- Collapsible Before / After Code -->
+            <div class="pt-1 border-t border-slate-800/80">
+              <button
+                type="button"
+                data-action="toggle-code"
+                data-id="${p.id}"
+                class="w-full flex items-center justify-between text-xs font-bold text-slate-300 hover:text-blue-300 py-1.5 transition"
+              >
+                <span>${isCodeOpen ? 'إخفاء مثال الكود (قبل ❌ / بعد ✅)' : 'عرض مثال الكود (قبل ❌ / بعد ✅)'}</span>
+                <span class="transition-transform ${isCodeOpen ? 'rotate-180' : ''}">▾</span>
+              </button>
+
+              ${isCodeOpen ? `
+                <div class="mt-2 space-y-2">
+                  <pre class="code-box font-mono-code text-[11px] sm:text-xs text-rose-200/90 p-3 rounded-xl border-rose-500/25">${escapeHtml(p.codeBefore)}</pre>
+                  <pre class="code-box font-mono-code text-[11px] sm:text-xs text-emerald-200/95 p-3 rounded-xl border-emerald-500/30">${escapeHtml(p.codeAfter)}</pre>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setDetailMode(mode) {
+      state.detailMode = mode;
+      const proBtn = document.getElementById('modeProBtn');
+      const quickBtn = document.getElementById('modeQuickBtn');
+      if (mode === 'pro') {
+        proBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white';
+        quickBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
+      } else {
+        quickBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white';
+        proBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
+      }
+      renderPrompts();
+      updateCustomBuilderPreview();
+    }
+
+    // Event Delegation on Prompts Container
+    document.getElementById('promptsContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-action');
+      const id = Number(btn.getAttribute('data-id'));
+      const item = PROMPTS.find(p => p.id === id);
+      if (!item) return;
+
+      if (action === 'copy-prompt') {
+        const text = state.detailMode === 'pro' ? item.proPrompt : item.quickPrompt;
+        copyText(text, `تم نسخ برومبت ${item.num} (${item.titleEn})!`);
+      } else if (action === 'toggle-done') {
+        if (state.doneIds.has(id)) state.doneIds.delete(id);
+        else state.doneIds.add(id);
+        saveProgress();
+        updateProgressUI();
+        renderPrompts();
+        updateCustomBuilderPreview();
+      } else if (action === 'toggle-code') {
+        if (state.openCodeIds.has(id)) state.openCodeIds.delete(id);
+        else state.openCodeIds.add(id);
+        renderPrompts();
+      }
+    });
+
+    // Search with 180ms Debounce (practicing Lesson #03!)
+    let searchDebounceTimer = null;
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        state.search = e.target.value;
+        renderPrompts();
+      }, 180);
+    });
+
+    // Category Filter Buttons
+    document.getElementById('categoryFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-category]');
+      if (!btn) return;
+      state.category = btn.getAttribute('data-category');
+      document.querySelectorAll('#categoryFilters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPrompts();
+    });
+
+    // Mode Buttons
+    document.getElementById('modeProBtn').addEventListener('click', () => setDetailMode('pro'));
+    document.getElementById('modeQuickBtn').addEventListener('click', () => setDetailMode('quick'));
+
+    // Clear Filters
+    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+      state.search = '';
+      state.category = 'all';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('#categoryFilters .filter-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-category') === 'all');
+      });
+      renderPrompts();
+    });
+
+    // Reset Progress
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      state.doneIds.clear();
+      saveProgress();
+      updateProgressUI();
+      renderPrompts();
+      updateCustomBuilderPreview();
+      showToast('تمت إعادة ضبط قائمة التقدّم');
+    });
+
+    // Header Actions
+    document.getElementById('scrollBuilderBtn').addEventListener('click', () => {
+      document.getElementById('customBuilderSection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('copyAllMasterBtn').addEventListener('click', () => {
+      const allRules = PROMPTS.map(p => `${p.id}. [${p.titleEn}]: ${p.proPrompt}`).join('\n');
+      const master = `Act as a Senior Web Engineer. Whenever you generate or optimize code for my website, apply these 10 core algorithmic rules:\n\n${allRules}`;
+      copyText(master, 'تم نسخ البرومبت الشامل (جميع القواعد الـ 10)!');
+    });
+
+    // Custom Builder Controls
+    document.getElementById('stackSelect').addEventListener('change', updateCustomBuilderPreview);
+    document.getElementById('scopeSelect').addEventListener('change', updateCustomBuilderPreview);
+    document.getElementById('copyCustomBuilderBtn').addEventListener('click', () => {
+      copyText(buildCustomPromptText(), 'تم نسخ البرومبت المخصّص لمشروعك!');
+    });
+
+    // Initial Render
+    loadProgress();
+    updateProgressUI();
+    renderPrompts();
+    updateCustomBuilderPreview();
+  </script>
+</body>
+</html>

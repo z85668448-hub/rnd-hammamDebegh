@@ -66,6 +66,20 @@ export const resourcesStore: ResourcesStoreConfig = {
  */
 export const freeResources: FreeResource[] = [
   {
+    id: "ai-code-algorithms-prompts",
+    title: "برومتات سلسلة خورزميات ai-code",
+    description:
+      "دليل تفاعلي يضم 10 برومبتات جاهزة للنسخ (سريع واحترافي) لتوجيه الذكاء الاصطناعي لكتابة كود ويب سريع وآمن عبر أهم خوارزميات الويب (الحلقات #01 إلى #10)، مع بحث، متتبّع تقدّم، ومولّد برومبت لمشروعك.",
+    category: "مكتبة برومبتات",
+    format: "دليل تفاعلي · 10 برومبتات (الحلقات #01–#10)",
+    badge: "جديد",
+    featured: true,
+    actionType: "website",
+    actionLabel: "فتح المكتبة التفاعلية",
+    available: true,
+    downloadUrl: "/resources/ai-code-algorithms-prompts.html",
+  },
+  {
     id: "web-dev-30-challenges-codes",
     title: "أكواد سلسلة الـ 30 تحدّيًا في تطوير الويب",
     description:
