@@ -16,6 +16,10 @@ export type ProjectLinkItem = {
  * أضف رابط كل مشروع باستخدام نفس معرف المشروع (Project ID) المستخدم في ملفي الصور والوصف.
  */
 export const projectLinks: Record<string, ProjectLinkItem> = {
+  "aimendevstack": {
+    liveUrl: "https://aimendevstack.vercel.app/",
+    liveLabel: "زيارة المنصة",
+  },
   "zafaf-studio": {
     liveUrl: "/zafaf-studio",
     liveLabel: "معاينة وتحميل التطبيق",

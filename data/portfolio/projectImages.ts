@@ -14,6 +14,26 @@ export type ProjectImageItem = {
  * أضف صورة واحدة أو أكثر لكل مشروع باستخدام نفس معرف المشروع (Project ID) المستخدم في ملفي الروابط والوصف.
  */
 export const projectImages: Record<string, ProjectImageItem[]> = {
+  "aimendevstack": [
+    {
+      src: "/portfolio/aimendevstack/hero.jpg",
+      alt: "الواجهة الرئيسية لمنصة ومدونة Aimen.dev Stack باللغة العربية مع دعم 3 لغات",
+      width: 1024,
+      height: 683,
+    },
+    {
+      src: "/portfolio/aimendevstack/articles.jpg",
+      alt: "قسم أحدث المقالات الهندسية مع البحث والتصفية حسب التصنيف في Aimen.dev Stack",
+      width: 1024,
+      height: 683,
+    },
+    {
+      src: "/portfolio/aimendevstack/products-dark.jpg",
+      alt: "قسم المنتجات الرقمية بالوضع الداكن في منصة Aimen.dev Stack",
+      width: 1024,
+      height: 683,
+    },
+  ],
   "zafaf-studio": [
     {
       src: "/portfolio/zafaf-studio/studio.jpg",
