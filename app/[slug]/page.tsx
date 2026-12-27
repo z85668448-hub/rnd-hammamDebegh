@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { categories, getCategoryBySlug, profile } from "@/data/links";
 import {
   ArrowRightIcon,
@@ -69,6 +69,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   if (!category) {
     notFound();
+  }
+
+  if (category.directHref?.trim()) {
+    redirect(category.directHref.trim());
   }
 
   const visibleItems = category.items.filter((item) => !item.hidden);

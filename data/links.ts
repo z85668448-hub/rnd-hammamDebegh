@@ -138,6 +138,16 @@ export const categories: BioCategory[] = [
     ],
   },
   {
+    slug: "blog",
+    title: "مدونتي التقنية (Aimen.dev Stack)",
+    description:
+      "مقالات برمجية عملية، شروحات بناء المشاريع الحقيقية، وأدلة تطوير الويب.",
+    icon: "book",
+    badge: "مقالات وشروحات",
+    directHref: "https://aimendevstack.vercel.app/ar",
+    items: [],
+  },
+  {
     slug: "courses",
     title: "دوراتي",
     description: "استكشف الدورات المتاحة للبيع وابدأ التعلم",
